@@ -1,12 +1,74 @@
-<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的第一頁</title>
+  <title>HW1AI</title>
+
+  <style>
+    .coins {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .coin {
+      width: 100px;
+      height: 100px;
+      border: 2px solid #555;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #222;
+      color: #fff;
+      font-size: 14px;
+      writing-mode: vertical-lr; /* 讓文字直排 */
+      cursor: pointer;
+    }
+    /* 發光時的樣式 */
+    .coin.active {
+      background-color: #ffd700;
+      color: #000;
+      border-color: #fff;
+    }
+  </style>
 </head>
 <body>
-  <h1>Hello, Web!</h1>
-  <p>這一頁真的在網路上</p>
+  
+  <div class="coins" id="coin-container">
+    </div>
+  <button id="flip">隨機</button>
+
+  <script>
+    const container = document.querySelector("#coin-container");
+    const coinOptions = ["牛排", "拉麵", "大便", "水餃", "口水雞","陽春麵"];
+
+    // 1. 自動產生 5 個圈圈
+    coinOptions.forEach(function(text, index) {
+      const newCoin = document.createElement("div");
+      newCoin.classList.add("coin");
+      newCoin.id = "coin-" + index; 
+      newCoin.textContent = text;
+      container.appendChild(newCoin);
+    });
+
+    // 2. 加上按鈕點擊事件，讓它會隨機發光
+    const flipBtn = document.querySelector("#flip");
+    flipBtn.addEventListener("click", function() {
+      
+      // 隨機抽出 0 到 4 其中一個數字
+      let randomIndex = Math.floor(Math.random() * coinOptions.length);
+
+      // 先把所有圈圈的發光狀態 (active) 拿掉
+      const allCoins = document.querySelectorAll(".coin");
+      allCoins.forEach(function(coin) {
+        coin.classList.remove("active");
+      });
+
+      // 幫這次被抽中的那個圈圈，加上發光狀態 (active)
+      const luckyCoin = document.querySelector("#coin-" + randomIndex);
+      luckyCoin.classList.add("active");
+      
+    });
+  </script>
 </body>
 </html>
